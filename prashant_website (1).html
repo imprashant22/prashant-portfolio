@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prashant Maurya | Brand Identity & Packaging Consultant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0e1a;
+            color: #ffffff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* Animated Background with Particles */
+        .bg-animation {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            background: radial-gradient(ellipse at top, #1A244D 0%, #0a0e1a 50%);
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #FFCC57;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 20s infinite;
+        }
+        
+        .particle:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 20%; top: 60%; animation-delay: 2s; }
+        .particle:nth-child(3) { left: 30%; top: 40%; animation-delay: 4s; }
+        .particle:nth-child(4) { left: 40%; top: 80%; animation-delay: 1s; }
+        .particle:nth-child(5) { left: 50%; top: 30%; animation-delay: 3s; }
+        .particle:nth-child(6) { left: 60%; top: 70%; animation-delay: 5s; }
+        .particle:nth-child(7) { left: 70%; top: 50%; animation-delay: 2.5s; }
+        .particle:nth-child(8) { left: 80%; top: 20%; animation-delay: 4.5s; }
+        .particle:nth-child(9) { left: 90%; top: 60%; animation-delay: 1.5s; }
+        .particle:nth-child(10) { left: 15%; top: 90%; animation-delay: 3.5s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+            25% { transform: translate(50px, -50px) scale(1.5); opacity: 0.6; }
+            50% { transform: translate(-30px, -100px) scale(1); opacity: 0.3; }
+            75% { transform: translate(30px, -50px) scale(1.2); opacity: 0.5; }
+        }
+        
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 28px 0;
+            z-index: 1000;
+            backdrop-filter: blur(20px) saturate(180%);
+            background: rgba(10, 14, 26, 0.7);
+            border-bottom: 1px solid rgba(255, 204, 87, 0.08);
+            transition: all 0.3s;
+        }
+        
+        nav.scrolled {
+            padding: 20px 0;
+            background: rgba(10, 14, 26, 0.95);
+            border-bottom-color: rgba(255, 204, 87, 0.15);
+        }
+        
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #FFCC57 0%, #ffd777 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 48px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.65);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            letter-spacing: 0.3px;
+        }
+        
+        .nav-links a:hover {
+            color: #FFCC57;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #FFCC57, transparent);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 48px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 100px;
+        }
+        
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 80px;
+            align-items: center;
+        }
+        
+        .hero-content {
+            max-width: 700px;
+        }
+        
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 24px;
+            background: rgba(255, 204, 87, 0.08);
+            border: 1px solid rgba(255, 204, 87, 0.2);
+            border-radius: 40px;
+            font-size: 0.8rem;
+            color: #FFCC57;
+            margin-bottom: 32px;
+            backdrop-filter: blur(10px);
+            animation: slideDown 0.8s ease-out;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero h1 {
+            font-size: 5.5rem;
+            font-weight: 800;
+            line-height: 1.05;
+            margin-bottom: 32px;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, #ffffff 0%, rgba(255, 255, 255, 0.7) 50%, #FFCC57 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideUp 0.8s ease-out 0.2s both;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-description {
+            font-size: 1.3rem;
+            line-height: 1.9;
+            color: rgba(255, 255, 255, 0.65);
+            margin-bottom: 48px;
+            animation: slideUp 0.8s ease-out 0.4s both;
+            font-weight: 400;
+        }
+        
+        .cta-group {
+            display: flex;
+            gap: 20px;
+            animation: slideUp 0.8s ease-out 0.6s both;
+        }
+        
+        .btn-primary {
+            padding: 20px 44px;
+            background: linear-gradient(135deg, #FFCC57 0%, #ffd777 100%);
+            color: #1A244D;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 10px 40px rgba(255, 204, 87, 0.25);
+            border: none;
+            cursor: pointer;
+            letter-spacing: 0.3px;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 60px rgba(255, 204, 87, 0.35);
+        }
+        
+        .btn-secondary {
+            padding: 20px 44px;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s;
+            cursor: pointer;
+            letter-spacing: 0.3px;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 204, 87, 0.4);
+            color: #FFCC57;
+        }
+        
+        /* Hero Visual */
+        .hero-visual {
+            position: relative;
+            animation: slideUp 0.8s ease-out 0.5s both;
+        }
+        
+        .visual-card {
+            background: rgba(26, 36, 77, 0.4);
+            border: 1px solid rgba(255, 204, 87, 0.15);
+            border-radius: 24px;
+            padding: 60px 40px;
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .visual-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 204, 87, 0.1) 0%, transparent 60%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .visual-stats {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .visual-stat {
+            margin-bottom: 32px;
+        }
+        
+        .visual-stat:last-child {
+            margin-bottom: 0;
+        }
+        
+        .visual-stat-label {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .visual-stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #FFCC57 0%, #ffd777 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Stats Section */
+        .stats {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 48px 32px;
+            background: rgba(26, 36, 77, 0.25);
+            border: 1px solid rgba(255, 204, 87, 0.08);
+            border-radius: 24px;
+            backdrop-filter: blur(10px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 204, 87, 0.08) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-12px);
+            border-color: rgba(255, 204, 87, 0.3);
+            box-shadow: 0 20px 60px rgba(255, 204, 87, 0.15);
+        }
+        
+        .stat-item:hover::before {
+            opacity: 1;
+        }
+        
+        .stat-number {
+            font-size: 3.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFCC57 0%, #ffd777 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .stat-label {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 1;
+            font-weight: 500;
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 140px 0;
+            position: relative;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+        
+        .section-tag {
+            color: #FFCC57;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            display: block;
+            font-weight: 700;
+        }
+        
+        .section-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #ffffff 0%, rgba(255, 255, 255, 0.8) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .section-description {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.6);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+        
+        .service-card {
+            padding: 60px;
+            background: rgba(26, 36, 77, 0.25);
+            border: 1px solid rgba(255, 204, 87, 0.08);
+            border-radius: 32px;
+            backdrop-filter: blur(10px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: -100%;
+            width: 300%;
+            height: 300%;
+            background: radial-gradient(circle, rgba(255, 204, 87, 0.15) 0%, transparent 50%);
+            opacity: 0;
+            transition: all 0.7s;
+        }
+        
+        .service-card:hover::before {
+            opacity: 1;
+            top: -50%;
+            left: -50%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-12px);
+            border-color: rgba(255, 204, 87, 0.3);
+            box-shadow: 0 30px 80px rgba(255, 204, 87, 0.2);
+        }
+        
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(255, 204, 87, 0.15) 0%, rgba(255, 204, 87, 0.05) 100%);
+            border: 2px solid rgba(255, 204, 87, 0.2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s;
+        }
+        
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+            border-color: rgba(255, 204, 87, 0.5);
+        }
+        
+        .icon-svg {
+            width: 40px;
+            height: 40px;
+        }
+        
+        .service-card h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #ffffff;
+            position: relative;
+            z-index: 1;
+            font-weight: 700;
+        }
+        
+        .service-card p {
+            color: rgba(255, 255, 255, 0.65);
+            line-height: 1.9;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Process Section */
+        .process {
+            padding: 140px 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(26, 36, 77, 0.15) 100%);
+        }
+        
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            margin-top: 80px;
+        }
+        
+        .process-step {
+            position: relative;
+            padding: 40px 32px;
+            text-align: center;
+        }
+        
+        .process-number {
+            width: 60px;
+            height: 60px;
+            background: rgba(26, 36, 77, 0.5);
+            border: 2px solid rgba(255, 204, 87, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #FFCC57;
+            transition: all 0.3s;
+        }
+        
+        .process-step:hover .process-number {
+            transform: scale(1.15);
+            border-color: #FFCC57;
+            box-shadow: 0 0 30px rgba(255, 204, 87, 0.4);
+        }
+        
+        .process-step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+            color: #ffffff;
+        }
+        
+        .process-step p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        
+        .process-step::after {
+            content: '→';
+            position: absolute;
+            right: -16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 204, 87, 0.3);
+            font-size: 2rem;
+        }
+        
+        .process-step:last-child::after {
+            display: none;
+        }
+        
+        /* About Section */
+        .about {
+            padding: 140px 0;
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 100px;
+            align-items: center;
+        }
+        
+        .about-image {
+            background: rgba(26, 36, 77, 0.3);
+            border: 1px solid rgba(255, 204, 87, 0.15);
+            border-radius: 32px;
+            padding: 80px 60px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(255, 204, 87, 0.1) 0%, transparent 60%);
+        }
+        
+        .about-metrics {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .about-metric {
+            margin-bottom: 40px;
+        }
+        
+        .about-metric:last-child {
+            margin-bottom: 0;
+        }
+        
+        .about-metric-value {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFCC57 0%, #ffd777 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+        
+        .about-metric-label {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1rem;
+        }
+        
+        .about-content p {
+            font-size: 1.2rem;
+            line-height: 2;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 28px;
+        }
+        
+        .industries {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 48px;
+        }
+        
+        .industry-tag {
+            padding: 16px 32px;
+            background: rgba(26, 36, 77, 0.4);
+            border: 1px solid rgba(255, 204, 87, 0.15);
+            border-radius: 40px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .industry-tag:hover {
+            background: rgba(255, 204, 87, 0.1);
+            border-color: #FFCC57;
+            color: #FFCC57;
+            transform: translateY(-4px);
+        }
+        
+        /* Portfolio Section */
+        .portfolio {
+            padding: 140px 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(26, 36, 77, 0.15) 50%, transparent 100%);
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-bottom: 60px;
+        }
+        
+        .portfolio-item {
+            aspect-ratio: 1;
+            background: rgba(26, 36, 77, 0.25);
+            border: 1px solid rgba(255, 204, 87, 0.08);
+            border-radius: 32px;
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .portfolio-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 204, 87, 0.1) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        
+        .portfolio-item:hover::before {
+            opacity: 1;
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-12px);
+            border-color: rgba(255, 204, 87, 0.3);
+            box-shadow: 0 30px 80px rgba(255, 204, 87, 0.2);
+        }
+        
+        .portfolio-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(255, 204, 87, 0.15) 0%, rgba(255, 204, 87, 0.05) 100%);
+            border: 2px solid rgba(255, 204, 87, 0.2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .portfolio-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .portfolio-category {
+            color: #FFCC57;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        
+        .portfolio-content h3 {
+            font-size: 1.7rem;
+            margin-bottom: 16px;
+            color: #ffffff;
+            font-weight: 700;
+        }
+        
+        .portfolio-content p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            padding: 140px 0;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            margin-top: 80px;
+        }
+        
+        .testimonial-card {
+            padding: 48px;
+            background: rgba(26, 36, 77, 0.25);
+            border: 1px solid rgba(255, 204, 87, 0.08);
+            border-radius: 32px;
+            backdrop-filter: blur(10px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 204, 87, 0.3);
+            box-shadow: 0 20px 60px rgba(255, 204, 87, 0.15);
+        }
+        
+        .quote-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, rgba(255, 204, 87, 0.15) 0%, rgba(255, 204, 87, 0.05) 100%);
+            border: 2px solid rgba(255, 204, 87, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 28px;
+            font-size: 24px;
+            color: #FFCC57;
+        }
+        
+        .testimonial-text {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 32px;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #FFCC57 0%, #ffd777 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #1A244D;
+            font-size: 1.2rem;
+        }
+        
+        .author-info h4 {
+            color: #ffffff;
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+        
+        .author-info p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 140px 0;
+            position: relative;
+        }
+        
+        .contact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .contact-content {
+            background: rgba(26, 36, 77, 0.3);
+            border: 1px solid rgba(255, 204, 87, 0.15);
+            border-radius: 40px;
+            padding: 80px 60px;
+            backdrop-filter: blur(20px);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-content::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 204, 87, 0.1) 0%, transparent 60%);
+            animation: rotate 30s linear infinite;
+        }
+        
+        .contact-inner {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .contact-item {
+            padding: 40px 32px;
+            background: rgba(26, 36, 77, 0.4);
+            border: 1px solid rgba(255, 204, 87, 0.1);
+            border-radius: 24px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+        
+        .contact-item:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 204, 87, 0.4);
+        }
+        
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(255, 204, 87, 0.15) 0%, rgba(255, 204, 87, 0.05) 100%);
+            border: 2px solid rgba(255, 204, 87, 0.2);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+        
+        .contact-item a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 1.05rem;
+            transition: color 0.3s;
+            display: block;
+            font-weight: 500;
+        }
+        
+        .contact-item:hover a {
+            color: #FFCC57;
+        }
+        
+        .contact-label {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Footer */
+        footer {
+            padding: 80px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 204, 87, 0.08);
+        }
+        
+        footer p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.95rem;
+        }
+        
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 32px;
+            height: 52px;
+            border: 2px solid rgba(255, 204, 87, 0.3);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            padding-top: 10px;
+        }
+        
+        .scroll-indicator::before {
+            content: '';
+            width: 4px;
+            height: 10px;
+            background: #FFCC57;
+            border-radius: 2px;
+            animation: scroll 2s infinite;
+        }
+        
+        @keyframes scroll {
+            0% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+            
+            .hero h1 {
+                font-size: 4rem;
+            }
+            
+            .section-title {
+                font-size: 3rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .process-step::after {
+                display: none;
+            }
+            
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+    
+    <div class="content-wrapper">
+        <!-- Navigation -->
+        <nav id="nav">
+            <div class="container">
+                <div class="logo">PM</div>
+                <ul class="nav-links">
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#process">Process</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#work">Work</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-content">
+                        <span class="hero-label">Brand Strategy & Consulting</span>
+                        <h1>Compete on Value, Not Price</h1>
+                        <p class="hero-description">Strategic brand positioning and packaging solutions that transform businesses into premium market leaders through intelligent differentiation and sustainable growth frameworks.</p>
+                        <div class="cta-group">
+                            <a href="#contact" class="btn-primary">Start a Project</a>
+                            <a href="#work" class="btn-secondary">View Portfolio</a>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="visual-card">
+                            <div class="visual-stats">
+                                <div class="visual-stat">
+                                    <div class="visual-stat-label">Experience</div>
+                                    <div class="visual-stat-value">2.5+ Years</div>
+                                </div>
+                                <div class="visual-stat">
+                                    <div class="visual-stat-label">Industries</div>
+                                    <div class="visual-stat-value">6+ Sectors</div>
+                                </div>
+                                <div class="visual-stat">
+                                    <div class="visual-stat-label">Client Retention</div>
+                                    <div class="visual-stat-value">2-3 Years</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-indicator"></div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Projects Delivered</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">35+</span>
+                        <span class="stat-label">Happy Clients</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">95%</span>
+                        <span class="stat-label">Client Satisfaction</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">On-Time Delivery</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services" id="services">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">What I Do</span>
+                    <h2 class="section-title">Strategic Solutions</h2>
+                    <p class="section-description">Comprehensive consulting services designed to elevate your brand position and drive sustainable competitive advantage in your market.</p>
+                </div>
+                
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="#FFCC57" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v6l4 2"/>
+                            </svg>
+                        </div>
+                        <h3>Brand Identity Development</h3>
+                        <p>Comprehensive brand architecture that differentiates you from competitors. Strategic positioning frameworks that resonate with your target market and establish clear market leadership through intelligent brand storytelling and visual identity systems.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="#FFCC57" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                <path d="M9 3v18M15 3v18"/>
+                            </svg>
+                        </div>
+                        <h3>Packaging Strategy & Design</h3>
+                        <p>Strategic packaging solutions that transcend protection to become powerful sales tools. Design systems that capture attention, communicate premium positioning, and convert shelf browsers into loyal customers through thoughtful material selection and visual hierarchy.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="#FFCC57" stroke-width="2">
+                                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                                <path d="M8 21h8M12 17v4"/>
+                            </svg>
+                        </div>
+                        <h3>Digital & Website Strategy</h3>
+                        <p>Conversion-optimized digital experiences that function as your 24/7 sales infrastructure. Strategic web architecture built on user psychology, persuasive design principles, and data-driven optimization for maximum lead generation and customer acquisition.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="#FFCC57" stroke-width="2">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                        </div>
+                        <h3>Business Positioning Consulting</h3>
+                        <p>Strategic advisory services focused on competitive positioning, market differentiation, and premium pricing strategies. Comprehensive market analysis and strategic frameworks designed for sustainable competitive advantage and long-term value creation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Section -->
+        <section class="process" id="process">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">How I Work</span>
+                    <h2 class="section-title">Strategic Process</h2>
+                    <p class="section-description">A proven methodology that combines strategic thinking with practical execution to deliver measurable business results.</p>
+                </div>
+                
+                <div class="process-grid">
+                    <div class="process-step">
+                        <div class="process-number">01</div>
+                        <h3>Discovery & Research</h3>
+                        <p>Deep dive into your business model, target market, and competitive landscape to identify unique positioning opportunities.</p>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="process-number">02</div>
+                        <h3>Strategy Development</h3>
+                        <p>Craft comprehensive strategic frameworks tailored to your business objectives and market dynamics.</p>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="process-number">03</div>
+                        <h3>Design & Execution</h3>
+                        <p>Transform strategy into tangible brand assets with iterative design and collaborative refinement.</p>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="process-number">04</div>
+                        <h3>Launch & Optimize</h3>
+                        <p>Deploy solutions with ongoing optimization to ensure sustained market impact and business growth.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="about">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-image">
+                        <div class="about-metrics">
+                            <div class="about-metric">
+                                <div class="about-metric-value">2.5+</div>
+                                <div class="about-metric-label">Years of Strategic Consulting</div>
+                            </div>
+                            <div class="about-metric">
+                                <div class="about-metric-value">6+</div>
+                                <div class="about-metric-label">Industry Verticals Mastered</div>
+                            </div>
+                            <div class="about-metric">
+                                <div class="about-metric-value">100%</div>
+                                <div class="about-metric-label">Consultative Approach</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-content">
+                        <div class="section-header" style="text-align: left; margin-bottom: 40px;">
+                            <span class="section-tag">About</span>
+                            <h2 class="section-title">Cross-Industry Expertise</h2>
+                        </div>
+                        
+                        <p>My journey began as a Business Development Trainee, mastering market research fundamentals and CRM systems. Over 2.5 years at 10turtle, I've evolved from trainee to BD Executive and Team Leader, building strategic partnerships that span multiple years.</p>
+                        
+                        <p>What distinguishes my approach is the consulting mindset. Rather than simply executing services, I partner with clients to understand their market positioning, develop meaningful brand identities, and create comprehensive strategies that drive measurable business outcomes.</p>
+                        
+                        <p>My cross-industry exposure across real estate, healthcare, finance, FMCG, cosmetics, and technology provides unique perspective on how different business models create value. This diversity enables me to apply proven strategies across sectors and identify opportunities others miss.</p>
+                        
+                        <p>My clients maintain partnerships averaging 2-3 years because we focus on sustainable growth, not quick wins. This long-term orientation creates compounding value and establishes lasting competitive advantages.</p>
+                        
+                        <div class="industries">
+                            <span class="industry-tag">Real Estate</span>
+                            <span class="industry-tag">Healthcare</span>
+                            <span class="industry-tag">Finance</span>
+                            <span class="industry-tag">FMCG</span>
+                            <span class="industry-tag">Cosmetics</span>
+                            <span class="industry-tag">Technology</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section class="portfolio" id="work">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Portfolio</span>
+                    <h2 class="section-title">Selected Work</h2>
+                    <p class="section-description">Strategic projects across diverse industries, each demonstrating deep market understanding and tailored solutions that drive business results.</p>
+                </div>
+                
+                <div class="portfolio-grid">
+                    <div class="portfolio-item">
+                        <div class="portfolio-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFCC57" stroke-width="2">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            </svg>
+                        </div>
+                        <div class="portfolio-content">
+                            <div class="portfolio-category">Healthcare</div>
+                            <h3>Medical Practice Brand Positioning</h3>
+                            <p>Strategic brand identity that differentiated a multi-specialty healthcare provider through patient-first messaging and trust-based positioning in a competitive metropolitan market.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-item">
+                        <div class="portfolio-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFCC57" stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7"/>
+                                <rect x="14" y="3" width="7" height="7"/>
+                                <rect x="14" y="14" width="7" height="7"/>
+                                <rect x="3" y="14" width="7" height="7"/>
+                            </svg>
+                        </div>
+                        <div class="portfolio-content">
+                            <div class="portfolio-category">Real Estate</div>
+                            <h3>Luxury Property Digital Strategy</h3>
+                            <p>Comprehensive website strategy and digital presence overhaul resulting in 40% improvement in qualified lead generation and enhanced brand perception in the luxury segment.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-item">
+                        <div class="portfolio-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFCC57" stroke-width="2">
+                                <circle cx="12" cy="8" r="7"/>
+                                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                            </svg>
+                        </div>
+                        <div class="portfolio-content">
+                            <div class="portfolio-category">FMCG</div>
+                            <h3>Premium Packaging Redesign</h3>
+                            <p>Complete packaging strategy transformation for an FMCG brand, enhancing shelf presence and establishing premium market positioning through strategic material selection and visual hierarchy.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-item">
+                        <div class="portfolio-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFCC57" stroke-width="2">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                                <line x1="12" y1="22.08" x2="12" y2="12"/>
+                            </svg>
+                        </div>
+                        <div class="portfolio-content">
+                            <div class="portfolio-category">Cosmetics</div>
+                            <h3>Beauty Brand Identity System</h3>
+                            <p>Holistic brand development for a emerging cosmetics line, creating cohesive visual identity across packaging, digital presence, and marketing materials to establish market credibility.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-item">
+                        <div class="portfolio-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFCC57" stroke-width="2">
+                                <rect x="2" y="7" width="20" height="14" rx="2"/>
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                            </svg>
+                        </div>
+                        <div class="portfolio-content">
+                            <div class="portfolio-category">Finance</div>
+                            <h3>FinTech Brand Strategy</h3>
+                            <p>Strategic positioning for a financial services startup, establishing trust and credibility through sophisticated brand architecture and user-centric digital experience design.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-item">
+                        <div class="portfolio-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFCC57" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                                <line x1="12" y1="17" x2="12.01" y2="17"/>
+                            </svg>
+                        </div>
+                        <div class="portfolio-content">
+                            <div class="portfolio-category">Technology</div>
+                            <h3>SaaS Platform Positioning</h3>
+                            <p>Comprehensive brand and web strategy for a B2B SaaS platform, translating complex technical capabilities into clear value propositions that drive enterprise adoption.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials" id="testimonials">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Testimonials</span>
+                    <h2 class="section-title">Client Feedback</h2>
+                    <p class="section-description">What clients say about working together on strategic brand transformation.</p>
+                </div>
+                
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="quote-icon">"</div>
+                        <p class="testimonial-text">Prashant's strategic approach transformed how we think about our brand. His deep understanding of our industry and ability to translate complex positioning into clear, actionable frameworks made all the difference. The results speak for themselves.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">AK</div>
+                            <div class="author-info">
+                                <h4>Amit Kumar</h4>
+                                <p>CEO, Healthcare Solutions Group</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="quote-icon">"</div>
+                        <p class="testimonial-text">Working with Prashant felt like having a strategic partner, not just a service provider. His consultative approach and cross-industry expertise helped us identify positioning opportunities we never would have seen on our own.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">RV</div>
+                            <div class="author-info">
+                                <h4>Rajesh Verma</h4>
+                                <p>Founder, Premium Real Estate Ventures</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="quote-icon">"</div>
+                        <p class="testimonial-text">The packaging strategy Prashant developed elevated our entire brand perception. What impressed me most was his ability to understand not just design, but the business implications and market psychology behind every decision.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">SP</div>
+                            <div class="author-info">
+                                <h4>Sneha Patel</h4>
+                                <p>Marketing Director, Consumer Goods Co.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="quote-icon">"</div>
+                        <p class="testimonial-text">Prashant's strategic frameworks helped us command premium pricing in a commoditized market. His work goes far beyond aesthetics—it's about sustainable competitive advantage and long-term value creation.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">MG</div>
+                            <div class="author-info">
+                                <h4>Manoj Gupta</h4>
+                                <p>Director, FinTech Innovations</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact" id="contact">
+            <div class="container">
+                <div class="contact-container">
+                    <div class="contact-content">
+                        <div class="contact-inner">
+                            <div class="section-header">
+                                <span class="section-tag">Get In Touch</span>
+                                <h2 class="section-title">Let's Build Something Remarkable</h2>
+                                <p class="section-description">Ready to elevate your brand and establish sustainable competitive advantage? Let's discuss how strategic positioning can transform your business trajectory.</p>
+                            </div>
+                            
+                            <div class="contact-grid">
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFCC57" stroke-width="2">
+                                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                            <polyline points="22,6 12,13 2,6"/>
+                                        </svg>
+                                    </div>
+                                    <span class="contact-label">Email</span>
+                                    <a href="mailto:iamprashantmaurya1@gmail.com">iamprashantmaurya1@gmail.com</a>
+                                </div>
+                                
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFCC57" stroke-width="2">
+                                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                        </svg>
+                                    </div>
+                                    <span class="contact-label">Phone</span>
+                                    <a href="tel:+919898428362">+91 98984 28362</a>
+                                </div>
+                                
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFCC57" stroke-width="2">
+                                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                                            <rect x="2" y="9" width="4" height="12"/>
+                                            <circle cx="4" cy="4" r="2"/>
+                                        </svg>
+                                    </div>
+                                    <span class="contact-label">LinkedIn</span>
+                                    <a href="https://www.linkedin.com/in/imprashant22" target="_blank">Connect with Me</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <p>&copy; 2025 Prashant Maurya. Brand Identity & Packaging Consultant based in Surat, Gujarat, India.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Nav scroll effect
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
